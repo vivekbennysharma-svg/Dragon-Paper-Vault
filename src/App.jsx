@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import logo from './assets/logo.png';
+import AdminPanel from './AdminPanel';
 import './App.css';
 
 const API_BASE = '/api';
@@ -26,7 +27,8 @@ export default function App() {
   const [upYear, setUpYear] = useState('');
   const [file, setFile] = useState(null);
   const [uploadStatus, setUploadStatus] = useState('');
-
+  const [isAdmin, setIsAdmin] = useState(window.location.hash === '#admin');
+  
   // Load root level (Subjects) on launch
   useEffect(() => {
     fetchLevel('', setSubjects);
@@ -60,6 +62,12 @@ export default function App() {
     }
   }, [selYear]);
 
+  useEffect(() => {
+    const onHash = () => setIsAdmin(window.location.hash === '#admin');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   const fetchLevel = async (folderPath, setList) => {
     try {
       const res = await axios.get(`${API_BASE}/navigation?path=${encodeURIComponent(folderPath)}`);
@@ -78,6 +86,7 @@ export default function App() {
   const handleUpload = async (e) => {
     e.preventDefault();
     if (!file || !upSub || !upSchool || !upClass || !upYear) return alert("Fill out all boxes!");
+    if (file.size>4*1024*1024) return alert("Max file size is 4MB.");
 
     setUploadStatus('Processing and uploading paper...');
 
@@ -100,7 +109,7 @@ export default function App() {
         await axios.post(`${API_BASE}/upload`, payload, {
           headers: { 'Content-Type': 'application/json' }
         });
-        setUploadStatus('Paper filed successfully!');
+        setUploadStatus('Thanks! Your paper is awaiting review.');
         setUpSub(''); setUpSchool(''); setUpClass(''); setUpYear(''); setFile(null);
         
         // Reset and trigger top level state list reload
@@ -112,6 +121,8 @@ export default function App() {
     };
   };
 
+  if (isAdmin) return<AdminPanel />;
+  
   return (
     <div style={{ width:'100%', maxWidth: '900px', margin: '0 auto', padding: '40 20px', display: 'flex',flexDirection:'column', gap: '40px', fontFamily: 'system-ui, sans-serif' }}>
       <header style={{ textAlign: 'center', marginBottom: '40px' }}>
