@@ -21,7 +21,7 @@ const headers = {
     Accept: "application/vnd.github+json"
 };
 
-const sanitize = (str) => String(str).trim().replace(/[^a-zA-Z0-9-_]/g,'').replace(/ /g,'_');
+const sanitize = (str) => String(str).trim().replace(/[^a-zA-Z0-9-_ ]/g,'').replace(/\s+/g,'_');
 
 const sanitizeFile = (name) => 
     String(name).trim().replace(/[^a-zA-Z0-9-_. ]/g, '').replace(/ /g, '_').replace(/\.{2,}/g, '.');
