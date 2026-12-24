@@ -32,7 +32,7 @@ const extOf = (name) => {
 };
 
 const isSafePath = (p) =>
-    typeof p === 'string' && p.length > 0 && !p.includes('..') && !p.strartsWith('/') && !p.includes('\\');
+    typeof p === 'string' && p.length > 0 && !p.includes('..') && !p.startsWith('/') && !p.includes('\\');
 
 // Validate base64 string
 const isValidBase64 = (str) => {
