@@ -5,6 +5,9 @@
 [functions]
   directory = "netlify/functions"
 
+[functions."daily-digest"]
+  schedule = "30 3 * * *"
+
 [[redirects]]
   from = "/api/*"
   status = 200
